@@ -11,6 +11,9 @@
     "dev:all": "node scripts/dev.mjs",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "format": "prettier --write \"src/**/*.{js,jsx,css,json}\" \"server/{src,test}/**/*.js\"",
     "format:check": "prettier --check \"src/**/*.{js,jsx,css,json}\" \"server/{src,test}/**/*.js\"",
@@ -26,6 +29,10 @@
   },
   "devDependencies": {
     "@eslint/js": "^8.56.0",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^14.3.1",
+    "@vitejs/plugin-react": "^4.2.1",
+    "@vitest/coverage-v8": "^2.1.8",
     "cypress": "^13.6.0",
     "eslint": "^8.56.0",
     "eslint-plugin-react": "^7.33.2",
@@ -33,8 +40,9 @@
     "eslint-plugin-react-refresh": "^0.4.5",
     "globals": "^15.0.0",
     "husky": "^8.0.3",
+    "jsdom": "^25.0.1",
     "prettier": "^3.2.5",
-    "@vitejs/plugin-react": "^4.2.1",
-    "vite": "^5.1.0"
+    "vite": "^5.1.0",
+    "vitest": "^2.1.8"
   }
 }

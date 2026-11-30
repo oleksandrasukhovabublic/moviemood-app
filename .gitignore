@@ -27,3 +27,6 @@ server/data/db.json
 
 # кеш Vite
 .vite/
+
+# звіт покриття тестами
+coverage/
