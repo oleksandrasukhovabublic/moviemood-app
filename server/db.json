@@ -1,0 +1,91 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "email": "demo@moviemood.com",
+      "password": "3025b1db3c8ce60ae140ba800049104f:159a87e33d42b3a3d8d80009806e9820f86a12416a750bb22e49fb044a373836",
+      "name": "Саша Коваль",
+      "handle": "@sasha.movies",
+      "bio": "У пошуках історій, які залишаються надовго.",
+      "initials": "СК",
+      "avatar": "",
+      "favorites": [
+        2,
+        4,
+        9
+      ],
+      "watchlist": [
+        1,
+        6,
+        8,
+        10
+      ],
+      "watched": [
+        6
+      ],
+      "collections": [
+        {
+          "id": "horror-night",
+          "title": "Вечір хорорів",
+          "ids": [
+            10,
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "id": "cozy-autumn",
+          "title": "Затишна осінь",
+          "ids": [
+            1,
+            5,
+            7,
+            9
+          ]
+        },
+        {
+          "id": "great-sci-fi",
+          "title": "Крута фантастика",
+          "ids": [
+            4,
+            6,
+            8,
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "37961aa1-541a-468a-991c-4a10def967fa",
+      "email": "sanyoklolik@gmail.com",
+      "password": "93eab7e29f77fb5d0d5a8fee6a881cc2:9c8984dd6dff3df1617278af56b0c31403ac94e9fd51fee701ea059a5b503aab",
+      "name": "Oleksandra Sukhova",
+      "handle": "@sanyoklolik",
+      "bio": "",
+      "initials": "OS",
+      "avatar": "",
+      "favorites": [
+        1
+      ],
+      "watchlist": [
+        3,
+        4
+      ],
+      "watched": [],
+      "collections": [
+        {
+          "id": "ae0fae4d-9e08-4315-a48d-dfc733c1bfe3",
+          "title": ",t,t,t",
+          "ids": [
+            9,
+            8
+          ]
+        }
+      ]
+    }
+  ],
+  "sessions": {
+    "b165eb98e8bc48f7f05a5d0993d761b3910dbfcaf4f6465a": "37961aa1-541a-468a-991c-4a10def967fa"
+  }
+}
