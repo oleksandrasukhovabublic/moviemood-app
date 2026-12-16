@@ -47,4 +47,45 @@ describe('Protected /profile E2E Tests', () => {
     cy.location('pathname').should('eq', '/');
     cy.get('[role="dialog"]').should('not.exist');
   });
+
+  describe('редагування профілю', () => {
+    // перше поле input у вікні — вибір файлу (аватар), тому беремо лише текстові поля
+    const textInputs = '[role="dialog"] input:not([type="file"])';
+
+    beforeEach(() => {
+      cy.registerByApi({ name: 'Іван Петренко' });
+      cy.visit('/profile');
+      cy.contains('button', 'Редагувати').click();
+    });
+
+    it('зберігає нове імʼя, показує повідомлення й не втрачає його після перезавантаження', () => {
+      cy.get(textInputs).first().clear().type('Олена Нова');
+      cy.get('[role="dialog"] textarea').clear().type('Люблю фантастику');
+      cy.contains('[role="dialog"] button', 'Зберегти').click();
+
+      cy.shouldToast('Профіль оновлено');
+      cy.get('[role="dialog"]').should('not.exist');
+      cy.contains('Олена Нова').should('exist');
+
+      cy.reload();
+      cy.contains('Олена Нова').should('exist');
+      cy.contains('Люблю фантастику').should('exist');
+    });
+
+    it('не дозволяє зберегти порожнє імʼя', () => {
+      cy.get(textInputs).first().clear();
+      cy.contains('[role="dialog"] button', 'Зберегти').click();
+
+      cy.get('[role="dialog"] [role="alert"]').should('contain', 'Вкажіть');
+      cy.get('[role="dialog"]').should('exist');
+    });
+
+    it('кнопка «Скасувати» закриває вікно без збереження', () => {
+      cy.get(textInputs).first().clear().type('Не збережеться');
+      cy.contains('[role="dialog"] button', 'Скасувати').click();
+
+      cy.get('[role="dialog"]').should('not.exist');
+      cy.contains('Іван Петренко').should('exist');
+    });
+  });
 });
