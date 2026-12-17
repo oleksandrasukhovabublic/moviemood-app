@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import CollectionsTab from '../../components/profile/CollectionsTab/CollectionsTab';
 import FavoritesTab from '../../components/profile/FavoritesTab/FavoritesTab';
-import GuestProfile from '../../components/profile/GuestProfile/GuestProfile';
 import ProfileHeader from '../../components/profile/ProfileHeader/ProfileHeader';
 import ProfileTabs from '../../components/profile/ProfileTabs/ProfileTabs';
 import WatchlistTab from '../../components/profile/WatchlistTab/WatchlistTab';
@@ -18,10 +17,8 @@ export default function ProfilePage({
   onOpenMovie,
   language,
   profile,
-  isAuthenticated,
   onEdit,
   onLogout,
-  onAuth,
   collections,
   onCreateCollection,
   onDeleteCollection,
@@ -30,14 +27,8 @@ export default function ProfilePage({
   const [tab, setTab] = useState('favorites');
   const [selectedCollectionId, setSelectedCollectionId] = useState(null);
 
-  // Гість профілю не бачить: пропонуємо увійти
-  if (!isAuthenticated || !profile) {
-    return (
-      <main className={`${styles.root} section-wrap`}>
-        <GuestProfile language={language} onAuth={onAuth} />
-      </main>
-    );
-  }
+  // Гостя сюди не пускає ProtectedRoute; перевірка лише на випадок, якщо профіль ще не прийшов
+  if (!profile) return null;
 
   const changeTab = (nextTab) => {
     setTab(nextTab);

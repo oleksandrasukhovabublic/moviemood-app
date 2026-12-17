@@ -17,7 +17,7 @@ export default function App() {
   const navigate = useNavigate();
   const { language, t } = useLanguage();
   const { user, isAuthenticated, isLoading, logout } = useAuth();
-  const { openAuth, openEditProfile } = useAppModals();
+  const { openEditProfile } = useAppModals();
   const { showToast } = useToast();
   const movieContext = useMovieContext();
   const [theme, setTheme] = useLocalStorage(STORAGE_KEYS.theme, 'dark');
@@ -31,9 +31,11 @@ export default function App() {
     return <Loader fullscreen label={t('common.loading')} />;
   }
 
+  // Спочатку переходимо на головну, і лише потім виходимо з акаунта: інакше, поки користувач
+  // ще на /profile, ProtectedRoute побачив би «гостя» і відкрив би вікно входу.
   const handleLogout = async () => {
-    await logout();
     navigate(ROUTES.home);
+    await logout();
     showToast(t('auth.loggedOut'));
   };
 
@@ -74,7 +76,6 @@ export default function App() {
     onRemoveFromCollection: movieContext.removeFromCollection,
     onEdit: openEditProfile,
     onLogout: handleLogout,
-    onAuth: openAuth,
   };
 
   return (

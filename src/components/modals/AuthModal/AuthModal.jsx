@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../../../hooks/useAuth';
 import { useLanguage } from '../../../hooks/useLanguage';
 import LoginForm from '../LoginForm/LoginForm';
 import modalStyles from '../Modal/Modal.module.css';
@@ -6,9 +8,21 @@ import RegisterForm from '../RegisterForm/RegisterForm';
 import styles from './AuthModal.module.css';
 
 // Вікно входу / реєстрації. Саму логіку роблять LoginForm і RegisterForm.
-export default function AuthModal({ onClose }) {
+// redirectTo — сторінка, на яку треба перейти після входу (її передає закритий маршрут).
+export default function AuthModal({ onClose, redirectTo }) {
   const { t } = useLanguage();
+  const navigate = useNavigate();
+  const { isAuthenticated } = useAuth();
   const [tab, setTab] = useState('login');
+  const [succeeded, setSucceeded] = useState(false);
+
+  // Закриваємо вікно й переходимо на потрібну сторінку лише ПІСЛЯ того, як користувач
+  // справді став авторизованим у стані застосунку, інакше закритий маршрут ще б його не пустив.
+  useEffect(() => {
+    if (!succeeded || !isAuthenticated) return;
+    onClose();
+    if (redirectTo) navigate(redirectTo, { replace: true });
+  }, [succeeded, isAuthenticated, onClose, redirectTo, navigate]);
 
   return (
     <div
@@ -60,7 +74,11 @@ export default function AuthModal({ onClose }) {
           </button>
         </div>
 
-        {tab === 'login' ? <LoginForm onSuccess={onClose} /> : <RegisterForm onSuccess={onClose} />}
+        {tab === 'login' ? (
+          <LoginForm onSuccess={() => setSucceeded(true)} />
+        ) : (
+          <RegisterForm onSuccess={() => setSucceeded(true)} />
+        )}
       </div>
     </div>
   );
