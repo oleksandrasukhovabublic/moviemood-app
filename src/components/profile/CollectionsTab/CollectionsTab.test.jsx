@@ -51,7 +51,9 @@ describe('CollectionsTab: список добірок', () => {
     setup({ collections: [] });
 
     expect(screen.getByText('У тебе ще немає добірок')).toBeInTheDocument();
-    expect(screen.getByText('Створи першу — і додавай до неї фільми з каталогу.')).toBeInTheDocument();
+    expect(
+      screen.getByText('Створи першу — і додавай до неї фільми з каталогу.')
+    ).toBeInTheDocument();
   });
 
   it('«Нова добірка» відкриває вікно створення і створює добірку', async () => {

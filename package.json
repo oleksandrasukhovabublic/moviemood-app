@@ -17,10 +17,12 @@
     "lint": "eslint . --report-unused-disable-directives --max-warnings 0",
     "format": "prettier --write \"src/**/*.{js,jsx,css,json}\" \"server/{src,test}/**/*.js\"",
     "format:check": "prettier --check \"src/**/*.{js,jsx,css,json}\" \"server/{src,test}/**/*.js\"",
-    "postinstall": "npm --prefix server install",
+    "postinstall": "node scripts/install-server.mjs",
     "prepare": "node scripts/setup-husky.mjs",
     "cypress:open": "cypress open",
-    "cypress:run": "cypress run"
+    "cypress:run": "cypress run",
+    "e2e": "node scripts/e2e.mjs run",
+    "e2e:open": "node scripts/e2e.mjs open"
   },
   "dependencies": {
     "react": "^18.2.0",

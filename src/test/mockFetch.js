@@ -25,7 +25,8 @@ export function mockFetch(routes = {}) {
     const result = typeof handler === 'function' ? handler({ body, url: full, init }) : handler;
 
     if (result instanceof Error) return Promise.reject(result);
-    if (result && result.__status) return Promise.resolve(jsonResponse(result.__status, result.data));
+    if (result && result.__status)
+      return Promise.resolve(jsonResponse(result.__status, result.data));
     return Promise.resolve(jsonResponse(200, result));
   });
 

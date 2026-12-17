@@ -26,8 +26,16 @@ describe('MovieGrid', () => {
 
     const favorites = screen.getAllByTitle('Улюблене');
     const watchlist = screen.getAllByTitle('Хочу подивитися');
-    expect(favorites.map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false']);
-    expect(watchlist.map((b) => b.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true']);
+    expect(favorites.map((b) => b.getAttribute('aria-pressed'))).toEqual([
+      'false',
+      'true',
+      'false',
+    ]);
+    expect(watchlist.map((b) => b.getAttribute('aria-pressed'))).toEqual([
+      'false',
+      'false',
+      'true',
+    ]);
   });
 
   it('передає обробники в картки', () => {

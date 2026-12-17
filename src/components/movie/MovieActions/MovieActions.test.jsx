@@ -10,13 +10,7 @@ const setup = (props = {}) => {
     onCollection: vi.fn(),
   };
   render(
-    <MovieActions
-      isFavorite={false}
-      isWatchlisted={false}
-      language="ua"
-      {...handlers}
-      {...props}
-    />
+    <MovieActions isFavorite={false} isWatchlisted={false} language="ua" {...handlers} {...props} />
   );
   return handlers;
 };

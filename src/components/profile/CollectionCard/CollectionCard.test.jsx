@@ -6,7 +6,12 @@ import CollectionCard from './CollectionCard';
 describe('CollectionCard', () => {
   it('показує назву, кількість фільмів і обкладинки', () => {
     const { container } = render(
-      <CollectionCard collection={collections[0]} movies={movies} language="ua" onSelect={() => {}} />
+      <CollectionCard
+        collection={collections[0]}
+        movies={movies}
+        language="ua"
+        onSelect={() => {}}
+      />
     );
 
     expect(screen.getByRole('heading', { name: 'Вечір хорорів' })).toBeInTheDocument();
@@ -32,7 +37,12 @@ describe('CollectionCard', () => {
   it('клік по картці викликає onSelect', () => {
     const onSelect = vi.fn();
     render(
-      <CollectionCard collection={collections[1]} movies={movies} language="en" onSelect={onSelect} />
+      <CollectionCard
+        collection={collections[1]}
+        movies={movies}
+        language="en"
+        onSelect={onSelect}
+      />
     );
 
     fireEvent.click(screen.getByRole('heading', { name: 'Затишна осінь' }));

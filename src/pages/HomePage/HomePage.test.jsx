@@ -40,7 +40,9 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Ласкаво просимо до MovieMood!'
     );
-    expect(screen.getByRole('heading', { name: 'Який у тебе сьогодні настрій?' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Який у тебе сьогодні настрій?' })
+    ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Популярне у спільноті' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Твій особистий кінопростір' })).toBeInTheDocument();
   });

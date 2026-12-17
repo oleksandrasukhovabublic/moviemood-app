@@ -1,7 +1,12 @@
 import { fireEvent, screen } from '@testing-library/react';
 import { useLocation } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
-import { makeAuth, makeAuthenticated, makeMovieContext, renderWithContexts } from '../../../test/utils';
+import {
+  makeAuth,
+  makeAuthenticated,
+  makeMovieContext,
+  renderWithContexts,
+} from '../../../test/utils';
 import Header from './Header';
 
 function Where() {

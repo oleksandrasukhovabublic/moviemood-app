@@ -88,7 +88,9 @@ describe('AuthModal', () => {
   });
 
   it('якщо вхід не вдався, вікно лишається відкритим', async () => {
-    mockFetch({ 'POST /auth/login': { __status: 401, data: { message: 'Невірний email або пароль' } } });
+    mockFetch({
+      'POST /auth/login': { __status: 401, data: { message: 'Невірний email або пароль' } },
+    });
     const { onClose } = setup();
 
     logIn();

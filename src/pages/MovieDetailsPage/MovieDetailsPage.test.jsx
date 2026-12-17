@@ -57,9 +57,14 @@ describe('MovieDetailsPage', () => {
   });
 
   it('для неіснуючого фільму показує сторінку 404', async () => {
-    setup({ route: '/movie/99', routes: { 'GET /movies/99': reply(404, { message: 'Фільм не знайдено' }) } });
+    setup({
+      route: '/movie/99',
+      routes: { 'GET /movies/99': reply(404, { message: 'Фільм не знайдено' }) },
+    });
 
-    expect(await screen.findByRole('heading', { name: 'Сторінку не знайдено' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Сторінку не знайдено' })
+    ).toBeInTheDocument();
   });
 
   it('при помилці сервера показує повідомлення з повтором', async () => {

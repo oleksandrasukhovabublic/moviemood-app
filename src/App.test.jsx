@@ -74,7 +74,9 @@ describe('App', () => {
     fireEvent.change(screen.getByPlaceholderText('••••••••'), { target: { value: 'demo1234' } });
     fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Увійти' }));
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Саша Коваль' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Саша Коваль' })
+    ).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(window.localStorage.getItem('moviemood-token')).toBe('new-token');
   });
@@ -82,7 +84,9 @@ describe('App', () => {
   it('авторизований користувач бачить /profile із вкладками', async () => {
     renderApp({ route: '/profile', token: true });
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Саша Коваль' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Саша Коваль' })
+    ).toBeInTheDocument();
     expect(screen.getAllByRole('tab')).toHaveLength(3);
   });
 
@@ -112,7 +116,9 @@ describe('App', () => {
   it('невідома адреса показує сторінку 404', async () => {
     renderApp({ route: '/nothing-here' });
 
-    expect(await screen.findByRole('heading', { name: 'Сторінку не знайдено' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: 'Сторінку не знайдено' })
+    ).toBeInTheDocument();
   });
 
   it('клік по картці фільму відкриває його сторінку', async () => {
@@ -121,7 +127,9 @@ describe('App', () => {
 
     fireEvent.click(posters[0]);
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Паралельні життя' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Паралельні життя' })
+    ).toBeInTheDocument();
   });
 
   it('гість при спробі вподобати фільм бачить вікно входу', async () => {
@@ -145,7 +153,9 @@ describe('App', () => {
   it('каталог відкривається за адресою /catalog', async () => {
     renderApp({ route: '/catalog' });
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Каталог фільмів' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Каталог фільмів' })
+    ).toBeInTheDocument();
     await waitFor(() => expect(screen.getAllByRole('article').length).toBeGreaterThan(0));
   });
 

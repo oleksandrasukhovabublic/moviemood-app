@@ -68,7 +68,9 @@ describe('AppRouter', () => {
 
   it('адреса «/movie/:id» відкриває сторінку фільму', async () => {
     setup('/movie/1');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Паралельні життя' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Паралельні життя' })
+    ).toBeInTheDocument();
   });
 
   it('авторизований користувач бачить /profile', () => {

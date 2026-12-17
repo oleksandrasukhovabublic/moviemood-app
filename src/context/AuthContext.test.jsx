@@ -9,8 +9,16 @@ import { LanguageProvider } from './LanguageContext';
 import { ToastProvider } from './ToastContext';
 
 function Probe() {
-  const { user: current, status, isAuthenticated, isLoading, login, register, logout, updateUser } =
-    useAuth();
+  const {
+    user: current,
+    status,
+    isAuthenticated,
+    isLoading,
+    login,
+    register,
+    logout,
+    updateUser,
+  } = useAuth();
   const safe = (action) => () => action().catch(() => {});
   return (
     <div>
@@ -18,7 +26,9 @@ function Probe() {
       <span data-testid="flags">{`${isAuthenticated}/${isLoading}`}</span>
       <span data-testid="name">{current?.name ?? 'none'}</span>
       <button onClick={safe(() => login({ email: 'a@b.com', password: '123456' }))}>login</button>
-      <button onClick={safe(() => register({ name: 'Іван', email: 'a@b.com', password: '123456' }))}>
+      <button
+        onClick={safe(() => register({ name: 'Іван', email: 'a@b.com', password: '123456' }))}
+      >
         register
       </button>
       <button onClick={safe(() => logout())}>logout</button>

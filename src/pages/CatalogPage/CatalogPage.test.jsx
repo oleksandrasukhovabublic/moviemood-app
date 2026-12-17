@@ -57,10 +57,9 @@ describe('CatalogPage', () => {
 
     fireEvent.change(screen.getByLabelText('ЖАНР'), { target: { value: 'Drama' } });
 
-    await waitFor(
-      () => expect(fetchMock.mock.calls.at(-1)[0]).toContain('genre=Drama'),
-      { timeout: 2000 }
-    );
+    await waitFor(() => expect(fetchMock.mock.calls.at(-1)[0]).toContain('genre=Drama'), {
+      timeout: 2000,
+    });
   });
 
   it('якщо фільмів немає, показує порожній стан', async () => {
@@ -70,7 +69,9 @@ describe('CatalogPage', () => {
   });
 
   it('помилка сервера показує повідомлення і кнопку повтору', async () => {
-    const { fetchMock } = setup({ routes: { 'GET /movies': reply(500, { message: 'Збій сервера' }) } });
+    const { fetchMock } = setup({
+      routes: { 'GET /movies': reply(500, { message: 'Збій сервера' }) },
+    });
 
     expect(await screen.findByText('Не вдалося завантажити каталог')).toBeInTheDocument();
     expect(screen.getByText('Збій сервера')).toBeInTheDocument();

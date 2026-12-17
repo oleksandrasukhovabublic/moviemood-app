@@ -6,7 +6,10 @@ import { makeAuthenticated, renderWithContexts } from '../../../test/utils';
 import EditProfileModal from './EditProfileModal';
 
 const setup = (routes = {}, options = {}) => {
-  const fetchMock = mockFetch({ 'PATCH /profile': ({ body }) => ({ ...user, ...body }), ...routes });
+  const fetchMock = mockFetch({
+    'PATCH /profile': ({ body }) => ({ ...user, ...body }),
+    ...routes,
+  });
   const onClose = vi.fn();
   const utils = renderWithContexts(<EditProfileModal onClose={onClose} />, {
     auth: makeAuthenticated(),

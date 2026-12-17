@@ -78,7 +78,9 @@ describe('RegisterForm', () => {
     fill(container, valid);
     submit();
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('Користувач з таким email вже існує');
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Користувач з таким email вже існує'
+    );
     expect(onSuccess).not.toHaveBeenCalled();
   });
 

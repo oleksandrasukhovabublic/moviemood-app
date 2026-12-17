@@ -1,0 +1,36 @@
+[
+  {
+    "id": 101,
+    "title": "Тестовий фільм A",
+    "year": 2024,
+    "runtime": 120,
+    "genres": ["Drama"],
+    "moods": ["cozy"],
+    "era": "modern",
+    "streaming": ["Netflix"],
+    "rating": 8.1,
+    "votes": 1000,
+    "plot": "Фільм-заглушка з фікстури Cypress.",
+    "director": "Режисер Тест",
+    "cast": ["Актор Перший", "Актор Другий"],
+    "poster": "",
+    "trailerBg": ""
+  },
+  {
+    "id": 102,
+    "title": "Тестовий фільм B",
+    "year": 2023,
+    "runtime": 95,
+    "genres": ["Comedy"],
+    "moods": ["happy"],
+    "era": "modern",
+    "streaming": ["MEGOGO"],
+    "rating": 7.4,
+    "votes": 500,
+    "plot": "Другий фільм-заглушка.",
+    "director": "Режисер Тест",
+    "cast": ["Актор Третій"],
+    "poster": "",
+    "trailerBg": ""
+  }
+]

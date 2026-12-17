@@ -142,7 +142,10 @@ test('фільми: каталог, фільтри, сортування, пош
   const cozy = (await request('GET', '/movies?mood=cozy&sort=rating')).data;
   assert.ok(cozy.length > 0 && cozy.every((movie) => movie.moods.includes('cozy')));
   const ratings = cozy.map((movie) => movie.rating);
-  assert.deepEqual(ratings, [...ratings].sort((a, b) => b - a));
+  assert.deepEqual(
+    ratings,
+    [...ratings].sort((a, b) => b - a)
+  );
 
   const drama = (await request('GET', '/movies?genre=Drama&rating=8')).data;
   assert.ok(drama.every((movie) => movie.genres.includes('Drama') && movie.rating >= 8));
@@ -235,7 +238,8 @@ test('профіль: оновлення полів і валідація', asyn
   assert.equal((await request('PATCH', '/profile', { token, body: { name: '   ' } })).status, 400);
   assert.equal((await request('PATCH', '/profile', { token, body: { handle: '@@' } })).status, 400);
   assert.equal(
-    (await request('PATCH', '/profile', { token, body: { avatar: 'http://evil.com/x.png' } })).status,
+    (await request('PATCH', '/profile', { token, body: { avatar: 'http://evil.com/x.png' } }))
+      .status,
     400
   );
 

@@ -7,12 +7,7 @@ import { LanguageProvider } from '../context/LanguageContext';
 import { ModalProvider } from '../context/ModalContext';
 import { MovieProvider } from '../context/MovieContext';
 import { ToastProvider } from '../context/ToastContext';
-import {
-  AuthContext,
-  ModalContext,
-  MovieContext,
-  ToastContext,
-} from '../context/contexts';
+import { AuthContext, ModalContext, MovieContext, ToastContext } from '../context/contexts';
 import { STORAGE_KEYS } from '../utils/constants';
 import { collections, movies, user } from './fixtures';
 import { mockFetch } from './mockFetch';
