@@ -8,6 +8,7 @@
 //  5. зупиняє сервери й видаляє тимчасову базу, а в консоль віддає код завершення Cypress.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 
@@ -15,6 +16,9 @@ const [mode = 'run', ...extraArgs] = process.argv.slice(2);
 const API_PORT = 3001;
 const WEB_PORT = 5173;
 const dbFile = path.join(os.tmpdir(), `moviemood-e2e-${Date.now()}.json`);
+
+// Усе на 127.0.0.1 (IPv4): «localhost» на Windows іноді означає IPv6, і тоді Cypress не бачить Vite
+const WEB_URL = `http://127.0.0.1:${WEB_PORT}`;
 
 const children = [];
 const start = (args, env = {}) => {
@@ -32,6 +36,29 @@ function cleanup() {
   fs.rmSync(`${dbFile}.tmp`, { force: true });
 }
 
+// Чи слухає хтось порт (IPv4 або IPv6). Якщо так: порт зайнятий старим запуском
+function isPortBusy(port) {
+  const hosts = ['127.0.0.1', '::1'];
+  return Promise.all(
+    hosts.map(
+      (host) =>
+        new Promise((resolve) => {
+          const socket = net.connect({ port, host });
+          socket.setTimeout(1000);
+          socket.once('connect', () => {
+            socket.destroy();
+            resolve(true);
+          });
+          socket.once('error', () => resolve(false));
+          socket.once('timeout', () => {
+            socket.destroy();
+            resolve(false);
+          });
+        })
+    )
+  ).then((results) => results.some(Boolean));
+}
+
 async function waitFor(url, label, timeoutMs = 60000) {
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
@@ -47,15 +74,38 @@ async function waitFor(url, label, timeoutMs = 60000) {
 }
 
 async function main() {
+  for (const port of [API_PORT, WEB_PORT]) {
+    if (await isPortBusy(port)) {
+      throw new Error(
+        `Порт ${port} уже зайнятий (мабуть, лишився запущений npm run dev / server / Cypress).\n` +
+          '       Закрий інші термінали з сервером або звільни порти командою (PowerShell):\n' +
+          '       Get-NetTCPConnection -LocalPort 5173,3001 -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }'
+      );
+    }
+  }
+
   console.log('[e2e] запускаю бекенд (тимчасова база) і фронтенд...');
   start(['server/src/index.js'], { PORT: String(API_PORT), DB_FILE: dbFile });
-  start(['node_modules/vite/bin/vite.js', '--port', String(WEB_PORT), '--strictPort']);
+  start([
+    'node_modules/vite/bin/vite.js',
+    '--host',
+    '127.0.0.1',
+    '--port',
+    String(WEB_PORT),
+    '--strictPort',
+  ]);
 
-  await waitFor(`http://localhost:${API_PORT}/api/health`, 'Бекенд');
-  await waitFor(`http://localhost:${WEB_PORT}/`, 'Фронтенд');
+  await waitFor(`http://127.0.0.1:${API_PORT}/api/health`, 'Бекенд');
+  await waitFor(`${WEB_URL}/`, 'Фронтенд');
 
   console.log(`[e2e] усе готово, запускаю Cypress (${mode})...`);
-  const cypress = start(['node_modules/cypress/bin/cypress', mode, ...extraArgs]);
+  const cypress = start([
+    'node_modules/cypress/bin/cypress',
+    mode,
+    '--config',
+    `baseUrl=${WEB_URL}`,
+    ...extraArgs,
+  ]);
   return new Promise((resolve) => cypress.on('exit', (code) => resolve(code ?? 1)));
 }
 

@@ -30,3 +30,8 @@ server/data/db.json
 
 # звіт покриття тестами
 coverage/
+
+# старий/тимчасові файли локальної БД
+server/db.json
+server/data/
+*.tmp
