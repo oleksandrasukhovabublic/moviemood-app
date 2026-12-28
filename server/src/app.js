@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cors from 'cors';
 import express from 'express';
 import { config } from './config/index.js';
@@ -27,6 +30,13 @@ app.use('/api/favorites', createListRouter('favorites'));
 app.use('/api/watchlist', createListRouter('watchlist'));
 app.use('/api/watched', createListRouter('watched'));
 app.use('/api/collections', collectionsRoutes);
+
+const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../dist');
+if (fs.existsSync(dist)) {
+  app.use(express.static(dist));
+  // для React Router: усі не-API адреси віддають index.html
+  app.get(/^\/(?!api).*/, (req, res) => res.sendFile(path.join(dist, 'index.html')));
+}
 
 // Порядок важливий: спочатку маршрути, потім 404, і наприкінці обробник помилок
 app.use(notFound);

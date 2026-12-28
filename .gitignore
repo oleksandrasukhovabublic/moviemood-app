@@ -27,3 +27,11 @@ server/data/db.json
 
 # кеш Vite
 .vite/
+
+# звіт покриття тестами
+coverage/
+
+# старий/тимчасові файли локальної БД
+server/db.json
+server/data/
+*.tmp

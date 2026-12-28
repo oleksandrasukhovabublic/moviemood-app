@@ -35,8 +35,10 @@
 
 .pageTransition {
   position: relative;
-  z-index: 1;
-  animation: page-in 0.45s ease both;
+  /* backwards, а не both: після анімації не лишається transform, інакше він «тримає» усі
+     position: fixed усередині (вікна, панель добірок) і вони центруються по всій сторінці,
+     а не по екрану. Без z-index вікна (z-index: 100) не опиняються під шапкою (z-index: 50). */
+  animation: page-in 0.45s ease backwards;
 }
 
 @keyframes page-in {
