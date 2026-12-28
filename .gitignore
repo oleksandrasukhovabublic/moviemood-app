@@ -23,4 +23,7 @@ cypress/screenshots/
 Thumbs.db
 
 # локальна «база даних» мок-сервера (створюється при першому запуску)
-server/db.json
+server/data/db.json
+
+# кеш Vite
+.vite/
